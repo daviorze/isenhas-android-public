@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CAMERA" /> <!--Read QRCode-->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" /> <!--Import items from .csv-->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /> <!--Export items to .csv-->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application
+        android:name=".application"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:requestLegacyExternalStorage="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        tools:replace="android:allowBackup">
+        <activity
+            android:name=".premium.share_list_vault"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_vaults"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_settings"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".vaults"
+            android:exported="false"
+            android:parentActivityName=".settings"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_mfapasswords"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_addmfa"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".mfapasswords"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".mfa_read_qrcode"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".addmfa"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_uploadonepassword"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_import"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_adddoc"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_editdoc"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_resultdoc"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_resultdoc"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".editdoc"
+            android:exported="false"
+            android:parentActivityName=".resultdoc"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".resultdoc"
+            android:exported="false"
+            android:parentActivityName=".list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".adddoc"
+            android:exported="false"
+            android:parentActivityName=".list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.cloud_recovery_help"
+            android:exported="false"
+            android:parentActivityName=".settings"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_recovery_key"
+            android:exported="false"
+            android:parentActivityName=".settings"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".export_passwords"
+            android:exported="false"
+            android:parentActivityName=".settings"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".new_update"
+            android:exported="false"
+            android:parentActivityName=".login"
+            android:theme="@style/AppTheme">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".theft_protection"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_editpix"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_resultpix"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_addpix"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".editpix"
+            android:exported="false"
+            android:parentActivityName=".list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".qrcodepix"
+            android:exported="false"
+            android:parentActivityName=".resultpix"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".resultpix"
+            android:exported="false"
+            android:parentActivityName=".list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".addpix"
+            android:exported="false"
+            android:parentActivityName=".list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_camera_tip"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_uploadroboform"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_import"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".confirm_master_key"
+            android:exported="false"
+            android:parentActivityName=".biometry"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".subscription_error"
+            android:exported="false"
+            android:parentActivityName=".login"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_account"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_settings"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.business.share_add_premium"
+            android:exported="false"
+            android:parentActivityName=".premium.business.share_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_hacking"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_main_hacking"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_main_hacking"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.business.share_add"
+            android:exported="false"
+            android:parentActivityName=".premium.business.share_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.business.share_list"
+            android:exported="false"
+            android:parentActivityName=".result"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".qrcode"
+            android:exported="false"
+            android:parentActivityName=".list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".cloud.business.cloud_business_email"
+            android:exported="false"
+            android:parentActivityName=".cloud.cloud"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".autofill_tutorial"
+            android:exported="false"
+            android:parentActivityName=".settings"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".autofill.autofill_login"
+            android:exported="false"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".cloud.completealert"
+            android:exported="false"
+            android:parentActivityName=".list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_uploadsafeincloud"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_import"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_uploadbitwarden"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_import"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_uploaddashlane"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_import"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_uploadlastpass"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_import"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_uploadcyclonis"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_import"
+            android:theme="@style/AppTheme" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/isenhas" />
+        <activity
+            android:name=".premium.premium_uploadcustom"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_import"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_uploadgoogle"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_import"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_import"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_settings"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_addnote"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_editnote"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_resultnote"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_resultnote"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".editnote"
+            android:exported="false"
+            android:parentActivityName=".resultnote"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".resultnote"
+            android:exported="false"
+            android:parentActivityName=".list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".addnote"
+            android:exported="false"
+            android:parentActivityName=".list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_camera_success"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_authenticate"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_camera"
+            android:exported="false"
+            android:parentActivityName=".settings"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_authenticate"
+            android:exported="false"
+            android:parentActivityName=".settings"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".biometry"
+            android:exported="false"
+            android:parentActivityName=".settings"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_smartpaths"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_passwords"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_alerts"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".alerts"
+            android:exported="false"
+            android:parentActivityName=".list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".generate"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_add"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_generate"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_add"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".cloud.cloud_token"
+            android:exported="false"
+            android:parentActivityName=".cloud.cloud_email"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".privacy"
+            android:exported="false"
+            android:parentActivityName=".settings"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".terms"
+            android:exported="false"
+            android:parentActivityName=".settings"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_add"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_edit"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_result"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_result"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_settings"
+            android:exported="false"
+            android:parentActivityName=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".premium.premium_list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".cloud.cloud_success2"
+            android:parentActivityName=".cloud.cloud_sync"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".cloud.cloud_sync"
+            android:parentActivityName=".cloud.cloud_email"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".cloud.cloud_email"
+            android:parentActivityName=".cloud.cloud_success"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".cloud.cloud_success"
+            android:parentActivityName=".cloud.cloud"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".cloud.cloud"
+            android:parentActivityName=".list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".settings"
+            android:parentActivityName=".list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".result"
+            android:parentActivityName=".list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".edit"
+            android:parentActivityName=".result"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".add"
+            android:parentActivityName=".list"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".success"
+            android:parentActivityName=".change_master_key"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".change_master_key"
+            android:parentActivityName=".welcome"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".login"
+            android:exported="false"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".welcome"
+            android:exported="false"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".lauchscreen"
+            android:exported="true"
+            android:label="@string/title_activity_lauchscreen"
+            android:theme="@style/AppThemeLight">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <meta-data
+            android:name="preloaded_fonts"
+            android:resource="@array/preloaded_fonts" />
+        <service
+            android:name=".autofill.autofillservice"
+            android:exported="false"
+            android:label="iSenhas"
+            android:permission="android.permission.BIND_AUTOFILL_SERVICE"
+            tools:targetApi="26">
+            <intent-filter>
+                <action android:name="android.service.autofill.AutofillService" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".accessibility.accessibility_service"
+            android:enabled="true"
+            android:exported="false"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_meta" />
+        </service>
+    </application>
+</manifest>

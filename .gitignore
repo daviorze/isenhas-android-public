@@ -1,0 +1,109 @@
+# -----------------------------
+# iSenhas Android (Java) .gitignore
+# -----------------------------
+
+# =============================
+# macOS
+# =============================
+.DS_Store
+**/.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# =============================
+# Windows
+# =============================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# =============================
+# Android / Gradle
+# =============================
+.gradle/
+build/
+*/build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# Generated APK/AAB
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# =============================
+# Java
+# =============================
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# =============================
+# Android Studio / IntelliJ
+# =============================
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Navigation editor temp files
+.navigation/
+
+# =============================
+# Logs
+# =============================
+*.log
+
+# =============================
+# Signing / Keystore (CRITICAL)
+# =============================
+*.jks
+*.keystore
+*.pem
+*.key
+*.der
+
+# =============================
+# Secrets / Local configs
+# =============================
+.env
+.env.*
+secrets.properties
+google-services.json
+firebase.json
+*.keystore.properties
+
+# =============================
+# NDK / Native (if added later)
+# =============================
+obj/
+lib/
+
+# =============================
+# Test / Coverage
+# =============================
+coverage/
+reports/
+test-results/
+
+# =============================
+# Temporary files
+# =============================
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# =============================
+# Misc
+# =============================
+*.orig
+*.rej
